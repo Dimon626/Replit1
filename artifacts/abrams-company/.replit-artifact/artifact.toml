@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Abrams Company"
+version = "1.0.0"
+id = "artifacts/abrams-company"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21206
+
+[services.development]
+run = "pnpm --filter @workspace/abrams-company run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/abrams-company", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/abrams-company/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21206"
+BASE_PATH = "/"
