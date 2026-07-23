@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Leaf, Shield, HeartHandshake, Phone, Mail, MapPin, Menu, X } from 'lucide-react';
 import profilePhoto from '@assets/17847949078041394235590119352028_1784794924978.jpg';
+import wachstumPhoto from '@assets/generated_images/wachstum.jpg';
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -162,11 +163,10 @@ export default function Home() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative aspect-[4/5] bg-card rounded-2xl border border-border shadow-sm overflow-hidden flex items-center justify-center group"
+              className="relative aspect-[4/5] bg-card rounded-2xl border border-border shadow-sm overflow-hidden group"
             >
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-secondary/30"></div>
-              <Leaf className="w-16 h-16 text-primary/20 group-hover:text-primary/40 transition-colors duration-700" strokeWidth={1} />
-              <span className="absolute bottom-6 right-6 text-xs text-muted-foreground uppercase tracking-widest">Wachstum</span>
+              <img src={wachstumPhoto} alt="Wachstum" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute bottom-6 right-6 text-xs text-white/80 uppercase tracking-widest drop-shadow">Wachstum</span>
             </motion.div>
           </div>
         </div>
