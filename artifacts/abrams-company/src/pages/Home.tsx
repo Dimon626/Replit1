@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Leaf, Shield, HeartHandshake, Phone, Mail, MapPin, Menu, X } from 'lucide-react';
+import profilePhoto from '@assets/17847949078041394235590119352028_1784794924978.jpg';
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -90,21 +91,15 @@ export default function Home() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center"
         >
-          {/* Avatar Placeholder */}
+          {/* Photo */}
           <div className="flex flex-col items-center mb-12">
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-card border border-border flex items-center justify-center shadow-sm relative overflow-hidden group">
-              {/* Subtle inner gradient */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <span className="font-serif text-3xl md:text-4xl text-primary/40 group-hover:text-primary/60 transition-colors duration-500">AC</span>
+            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border border-border shadow-sm relative overflow-hidden">
+              <img
+                src={profilePhoto}
+                alt="Abrams Company"
+                className="w-full h-full object-cover object-top"
+              />
             </div>
-            <motion.span 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="mt-4 text-sm text-muted-foreground font-medium tracking-wide"
-            >
-              Ihr Foto hier
-            </motion.span>
           </div>
 
           {/* Heading */}
