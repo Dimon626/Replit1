@@ -1,8 +1,10 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, Shield, HeartHandshake, Phone, Mail, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Leaf, Shield, HeartHandshake, Phone, Mail, MapPin, Menu, X } from 'lucide-react';
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="relative min-h-screen overflow-hidden">
       {/* Background Noise Texture for Organic Feel */}
@@ -11,28 +13,74 @@ export default function Home() {
         style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}
       ></div>
 
-      {/* Sticky Navigation */}
-      <nav className="fixed top-0 left-0 z-40 p-6 md:p-10">
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-4 text-sm font-medium tracking-wide"
+      {/* Top Header Bar */}
+      <motion.header
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 md:px-10 py-5 bg-background/80 backdrop-blur-sm border-b border-border/40"
+      >
+        {/* Hamburger Button */}
+        <button
+          onClick={() => setMenuOpen(o => !o)}
+          aria-label="Menü öffnen"
+          className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 text-foreground/70 hover:text-primary transition-all duration-300"
         >
-          <a href="#ueber-uns" className="text-foreground/70 hover:text-primary transition-colors duration-300 relative group w-fit">
-            Über uns
-            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </a>
-          <a href="#leistungen" className="text-foreground/70 hover:text-primary transition-colors duration-300 relative group w-fit">
-            Leistungen
-            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </a>
-          <a href="#kontakt" className="text-foreground/70 hover:text-primary transition-colors duration-300 relative group w-fit">
-            Kontakt
-            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
-          </a>
-        </motion.div>
-      </nav>
+          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+
+        {/* Company Name centered in header */}
+        <h1 className="font-serif text-xl md:text-2xl tracking-tight text-foreground absolute left-1/2 -translate-x-1/2">
+          Abrams <span className="text-primary italic font-light">Company</span>
+        </h1>
+      </motion.header>
+
+      {/* Slide-down Menu Overlay */}
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-30 bg-foreground/10 backdrop-blur-[2px]"
+              onClick={() => setMenuOpen(false)}
+            />
+            {/* Menu Panel */}
+            <motion.nav
+              key="menu"
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-[69px] left-0 right-0 z-35 bg-background/95 backdrop-blur-md border-b border-border shadow-sm px-6 md:px-10 py-8 flex flex-col gap-6"
+              style={{ zIndex: 39 }}
+            >
+              {[
+                { href: '#ueber-uns', label: 'Über uns' },
+                { href: '#leistungen', label: 'Leistungen' },
+                { href: '#kontakt', label: 'Kontakt' },
+              ].map((item, i) => (
+                <motion.a
+                  key={item.href}
+                  href={item.href}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.07, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setMenuOpen(false)}
+                  className="text-2xl md:text-3xl font-serif text-foreground/80 hover:text-primary transition-colors duration-300 w-fit relative group"
+                >
+                  {item.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </motion.a>
+              ))}
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <section className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 pt-24 pb-12">
